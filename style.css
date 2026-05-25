@@ -1,0 +1,218 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  overflow-x: hidden;
+  background: black;
+  color: white;
+  min-height: 200vh;
+}
+
+.hero {
+  position: fixed;
+  inset: 0;
+  z-index: 3;
+  width: 100vw;
+  height: 100vh;
+  background-image:
+    linear-gradient(rgba(0,0,0,0.10), rgba(0,0,0,0.28)),
+    url("assets/images/hero-bg.png");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  overflow: hidden;
+}
+
+
+header {
+  position: absolute;
+  top: 30px;
+  left: 40px;
+  right: 40px;
+  display: flex;
+  justify-content: space-between;
+  z-index: 10;
+}
+
+.logo {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 42px;
+  letter-spacing: 0px;
+  font-weight: 400;
+  text-transform: uppercase;
+  line-height: 0.9;
+}
+
+.about-btn {
+  min-width: 150px;
+  height: 64px;
+  padding: 0 22px;
+  border: 0;
+  border-radius: 8px;
+  background: rgba(20, 55, 70, 0.22);
+  backdrop-filter: blur(14px);
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 34px;
+
+  font-family: 'Bebas Neue', sans-serif;   /* match logo vibe */
+  font-size: 20px;
+  font-weight: 400;
+  letter-spacing: 1px;
+  color: white;
+}
+
+.about-btn::after {
+  content: "";
+  width: 7px;   /* slightly smaller dot */
+  height: 7px;
+  background: white;
+  border-radius: 50%;
+  display: block;
+}
+
+.about-btn:hover {
+  background: rgba(20, 55, 70, 0.35);
+}
+
+.hero-content {
+  position: absolute;
+  z-index: 5;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, 120%);
+  text-align: center;
+}
+
+.tagline {
+  letter-spacing: 4px;
+  font-size: 14px;
+  opacity: 0.8;
+  margin-bottom: 20px;
+}
+
+h1 {
+  font-size: 48px;
+  max-width: 800px;
+  line-height: 1.2;
+}
+
+.scroll-text {
+  margin-top: 40px;
+  font-size: 12px;
+  letter-spacing: 4px;
+  opacity: 0.7;
+}
+
+#ripple-canvas {
+  position: fixed;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  mix-blend-mode: screen;
+}
+
+.cursor-glow {
+  display: none;
+}
+
+.portal-transition {
+  position: fixed;
+  width: 120px;
+  height: 120px;
+  background: black;
+  border-radius: 50%;
+  left: 49.7%;
+  top: 45%;
+  transform: translate(-50%, -50%);
+  z-index: 50;
+  pointer-events: none;
+  opacity: 0;
+}
+
+.space-section {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  min-height: 100vh;
+  background: #000;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 80px;
+  clip-path: circle(55px at 49.7% 45%);
+  will-change: clip-path;
+}
+
+.stars {
+  position: absolute;
+  inset: -20%;
+  background-image:
+    radial-gradient(2px 2px at 20% 30%, white, transparent),
+    radial-gradient(2px 2px at 70% 20%, white, transparent),
+    radial-gradient(1.5px 1.5px at 40% 80%, white, transparent),
+    radial-gradient(2px 2px at 85% 60%, white, transparent),
+    radial-gradient(1.5px 1.5px at 60% 50%, white, transparent),
+    radial-gradient(2px 2px at 10% 70%, white, transparent);
+  background-size: 400px 400px;
+  opacity: 0.9;
+  animation: warpStars 12s linear infinite;
+  transform-origin: center center;
+}
+
+.stars1 {
+  animation-delay: 0s;
+}
+
+.stars2 {
+  animation-delay: -6s;
+}
+
+@keyframes warpStars {
+  0% {
+    transform: scale(1);
+    opacity: 0.3;
+  }
+
+  50% {
+    opacity: 0.8;
+  }
+
+  100% {
+    transform: scale(1.8);
+    opacity: 0;
+  }
+}
+
+.stats-grid {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 100px;
+  max-width: 1000px;
+  text-align: center;
+
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+
+.stats-grid h2 {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 72px;
+  color: white;
+  margin-bottom: 10px;
+}
+
+.stats-grid p {
+  color: rgba(255,255,255,0.8);
+  font-size: 18px;
+  line-height: 1.6;
+}
