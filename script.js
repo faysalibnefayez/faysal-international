@@ -49,6 +49,7 @@ function animateRipples() {
 
 const portal = document.querySelector(".portal-transition");
 const hero = document.querySelector(".hero");
+const heroContent = document.querySelector(".hero-content");
 const spaceSection = document.querySelector(".space-section");
 
 let targetProgress = 0;
@@ -64,7 +65,6 @@ function animatePortal() {
   spaceSection.style.clipPath = `circle(${radius}px at 49.7% 45%)`;
 
   hero.style.opacity = 1 - Math.max((eased - 0.88) / 0.12, 0);
-
   document.querySelector(".stats-grid").style.opacity =
     eased > 0.78 ? (eased - 0.78) / 0.22 : 0;
 
