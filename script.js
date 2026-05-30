@@ -62,7 +62,11 @@ function animatePortal() {
   const maxRadius = Math.hypot(window.innerWidth, window.innerHeight);
   const radius = 55 + eased * maxRadius;
 
-  spaceSection.style.clipPath = `circle(${radius}px at 49.7% 45%)`;
+  const portalBox = portal.getBoundingClientRect();
+const portalCenterX = portalBox.left + portalBox.width / 2;
+const portalCenterY = portalBox.top + portalBox.height / 2;
+
+spaceSection.style.clipPath = `circle(${radius}px at ${portalCenterX}px ${portalCenterY}px)`;
 
   hero.style.opacity = 1 - Math.max((eased - 0.88) / 0.12, 0);
   document.querySelector(".stats-grid").style.opacity =

@@ -123,14 +123,14 @@ h1 {
 }
 
 .portal-transition {
-  position: fixed;
+  position: absolute;
   width: 115px;
   height: 115px;
   background: #000;
 border: none;
   border-radius: 50%;
   left: 49.69%;
-  top: 44.8%;
+  top: 42.99%;
   transform: translate(-50%, -50%);
   z-index: 50;
   pointer-events: none;
@@ -217,12 +217,18 @@ border: none;
   font-size: 18px;
   line-height: 1.6;
 }
-.hero-figure {
+.figure-scene {
   position: fixed;
   left: 50%;
   top: 53%;
   transform: translate(-50%, -50%);
-  width: 1420px;
+  width: min(1420px, 92vw);
   z-index: 5;
+  pointer-events: none;
+}
+
+.hero-figure {
+  width: 100%;
+  display: block;
   pointer-events: none;
 }
