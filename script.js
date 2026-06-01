@@ -60,7 +60,7 @@ function animatePortal() {
 
   const eased = 1 - Math.pow(1 - currentProgress, 3);
   const maxRadius = Math.hypot(window.innerWidth, window.innerHeight);
-  const radius = 55 + eased * maxRadius;
+  const radius = 50 + eased * maxRadius;
 
   const portalBox = portal.getBoundingClientRect();
 const portalCenterX = portalBox.left + portalBox.width / 2;
