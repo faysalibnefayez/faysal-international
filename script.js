@@ -80,3 +80,26 @@ window.addEventListener("scroll", () => {
 });
 
 animatePortal();
+
+// ============================================
+// ABOUT PANEL open/close
+// ============================================
+const aboutBtn = document.querySelector("#aboutBtn");
+const aboutPanel = document.querySelector("#aboutPanel");
+const aboutClose = document.querySelector("#aboutClose");
+
+function openAbout() {
+  aboutPanel.classList.add("is-open");
+  document.body.style.overflow = "hidden"; // freeze background scroll while panel is open
+}
+
+function closeAbout() {
+  aboutPanel.classList.remove("is-open");
+  document.body.style.overflow = "";
+}
+
+aboutBtn.addEventListener("click", openAbout);
+aboutClose.addEventListener("click", closeAbout);
+document.addEventListener("keydown", (e) => {
+  if (e.key === "Escape") closeAbout();
+});
